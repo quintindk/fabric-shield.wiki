@@ -6,18 +6,18 @@ Fabric Shield writes all compliance scan results to a custom Log Analytics table
 
 ## Custom Table: `FabricPolicyCompliance_CL`
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `TimeGenerated` | datetime | Scan timestamp |
-| `RuleName` | string | Policy rule identifier (e.g., `NoExternalUsers`, `SensitivityLabelRequired`) |
-| `Severity` | string | `Critical` · `High` · `Medium` · `Low` |
-| `Status` | string | `Compliant` · `NonCompliant` · `NotFound` |
-| `Description` | string | Human-readable rule description |
-| `Expected` | string | Expected value from the policy file |
-| `Actual` | string | Actual value found in the tenant |
-| `WorkspaceName` | string | Workspace name _(workspace rules only)_ |
-| `WorkspaceId` | string | Workspace GUID _(workspace rules only)_ |
-| `Detail` | string | Specific finding text _(workspace rules only)_ |
+| Column          | Type     | Description                                                                  |
+| --------------- | -------- | ---------------------------------------------------------------------------- |
+| `TimeGenerated` | datetime | Scan timestamp                                                               |
+| `RuleName`      | string   | Policy rule identifier (e.g., `NoExternalUsers`, `SensitivityLabelRequired`) |
+| `Severity`      | string   | `Critical` · `High` · `Medium` · `Low`                                       |
+| `Status`        | string   | `Compliant` · `NonCompliant` · `NotFound`                                    |
+| `Description`   | string   | Human-readable rule description                                              |
+| `Expected`      | string   | Expected value from the policy file                                          |
+| `Actual`        | string   | Actual value found in the tenant                                             |
+| `WorkspaceName` | string   | Workspace name _(workspace rules only)_                                      |
+| `WorkspaceId`   | string   | Workspace GUID _(workspace rules only)_                                      |
+| `Detail`        | string   | Specific finding text _(workspace rules only)_                               |
 
 ---
 
@@ -27,11 +27,11 @@ Fabric Shield uses the **DCR-based Logs Ingestion API** — the modern replaceme
 
 ### Components
 
-| Component | Role |
-|-----------|------|
-| **Data Collection Endpoint (DCE)** | HTTPS endpoint that receives log data |
-| **Data Collection Rule (DCR)** | Defines the target table, schema transformation, and workspace destination |
-| **`azure-monitor-ingestion` SDK** | Python SDK used by the Function App to send records to the DCE |
+| Component                          | Role                                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| **Data Collection Endpoint (DCE)** | HTTPS endpoint that receives log data                                      |
+| **Data Collection Rule (DCR)**     | Defines the target table, schema transformation, and workspace destination |
+| **`azure-monitor-ingestion` SDK**  | Python SDK used by the Function App to send records to the DCE             |
 
 ### How It Works
 

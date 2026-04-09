@@ -21,33 +21,33 @@ Policy rules are defined in a JSON configuration file — the **desired state** 
 
 ### Top-Level Fields
 
-| Field | Type | Description |
-|---|---|---|
-| `$schema` | string | Schema version identifier. Use `fabric-policy/v1`. |
-| `metadata.name` | string | Human-readable name for this policy set |
-| `metadata.version` | string | Semantic version of this policy file |
-| `metadata.lastUpdated` | string | ISO 8601 date of last update |
-| `tenantSettingPolicies` | array | Rules for Fabric tenant-level settings |
-| `workspacePolicies` | array | Rules for workspace-level governance |
+| Field                   | Type   | Description                                        |
+| ----------------------- | ------ | -------------------------------------------------- |
+| `$schema`               | string | Schema version identifier. Use `fabric-policy/v1`. |
+| `metadata.name`         | string | Human-readable name for this policy set            |
+| `metadata.version`      | string | Semantic version of this policy file               |
+| `metadata.lastUpdated`  | string | ISO 8601 date of last update                       |
+| `tenantSettingPolicies` | array  | Rules for Fabric tenant-level settings             |
+| `workspacePolicies`     | array  | Rules for workspace-level governance               |
 
 ### Tenant Setting Policy Fields
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `settingName` | string | ✓ | Fabric tenant setting name (from Admin API) |
-| `expectedEnabled` | boolean | ✓ | Whether the setting should be enabled or disabled |
-| `expectedSecurityGroups` | string[] | | Security groups that should have access (when enabled) |
-| `severity` | string | ✓ | `Critical`, `High`, `Medium`, or `Low` |
-| `description` | string | ✓ | Human-readable explanation of why this rule exists |
+| Field                    | Type     | Required | Description                                            |
+| ------------------------ | -------- | -------- | ------------------------------------------------------ |
+| `settingName`            | string   | ✓        | Fabric tenant setting name (from Admin API)            |
+| `expectedEnabled`        | boolean  | ✓        | Whether the setting should be enabled or disabled      |
+| `expectedSecurityGroups` | string[] |          | Security groups that should have access (when enabled) |
+| `severity`               | string   | ✓        | `Critical`, `High`, `Medium`, or `Low`                 |
+| `description`            | string   | ✓        | Human-readable explanation of why this rule exists     |
 
 ### Workspace Policy Fields
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `rule` | string | ✓ | Unique rule identifier |
-| `description` | string | ✓ | Human-readable explanation |
-| `severity` | string | ✓ | `Critical`, `High`, `Medium`, or `Low` |
-| `check` | string | ✓ | Pseudo-expression describing the compliance check |
+| Field         | Type   | Required | Description                                       |
+| ------------- | ------ | -------- | ------------------------------------------------- |
+| `rule`        | string | ✓        | Unique rule identifier                            |
+| `description` | string | ✓        | Human-readable explanation                        |
+| `severity`    | string | ✓        | `Critical`, `High`, `Medium`, or `Low`            |
+| `check`       | string | ✓        | Pseudo-expression describing the compliance check |
 
 ## Example: Banking Baseline
 
@@ -120,12 +120,12 @@ A policy set for regulated industries — disables external sharing, enforces se
 
 ## More Examples and Schema
 
-| Resource | Path |
-|---|---|
-| JSON Schema | [`policy/fabric-policy.schema.json`](../../policy/fabric-policy.schema.json) |
+| Resource         | Path                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| JSON Schema      | [`policy/fabric-policy.schema.json`](../../policy/fabric-policy.schema.json)           |
 | Banking baseline | [`policy/examples/banking-baseline.json`](../../policy/examples/banking-baseline.json) |
-| Minimal starter | [`policy/examples/minimal.json`](../../policy/examples/minimal.json) |
-| Full lockdown | [`policy/examples/full-lockdown.json`](../../policy/examples/full-lockdown.json) |
+| Minimal starter  | [`policy/examples/minimal.json`](../../policy/examples/minimal.json)                   |
+| Full lockdown    | [`policy/examples/full-lockdown.json`](../../policy/examples/full-lockdown.json)       |
 
 ---
 

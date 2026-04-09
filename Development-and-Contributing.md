@@ -58,13 +58,13 @@ pip install -e ".[dev]"
 
 ## Dev Commands
 
-| Task | Command |
-|------|---------|
-| Lint | `ruff check src/ tests/` |
-| Format | `ruff format src/ tests/` |
-| Test | `pytest` |
+| Task           | Command                                                       |
+| -------------- | ------------------------------------------------------------- |
+| Lint           | `ruff check src/ tests/`                                      |
+| Format         | `ruff format src/ tests/`                                     |
+| Test           | `pytest`                                                      |
 | Validate Bicep | `az bicep build --file infra/main.bicep --stdout > /dev/null` |
-| Run locally | `cd src && func start` |
+| Run locally    | `cd src && func start`                                        |
 
 ---
 

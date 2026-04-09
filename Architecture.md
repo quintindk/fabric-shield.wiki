@@ -8,15 +8,15 @@ Fabric Shield is a timer-triggered Azure Function that scans the Fabric Admin AP
 ┌──────────────────────────────────────────────────────────────┐
 │                       Fabric Shield                          │
 │                                                              │
-│  ┌──────────────────┐      ┌─────────────────────┐          │
+│  ┌───────────────────┐      ┌─────────────────────┐          │
 │  │  Azure Function   │─────►│  Fabric Admin APIs  │          │
 │  │  (Timer Trigger)  │      │  • Tenant Settings  │          │
 │  │  Runs daily 02:00 │      │  • Scanner API      │          │
 │  └────────┬──────────┘      │  • Workspaces API   │          │
 │           │                 └─────────────────────┘          │
 │           ▼                                                  │
-│  ┌──────────────────┐                                        │
-│  │  Policy Rules     │  ← JSON config (blob storage / repo) │
+│  ┌───────────────────┐                                       │
+│  │  Policy Rules     │  ← JSON config (blob storage / repo)  │
 │  │  (desired state)  │                                       │
 │  └────────┬──────────┘                                       │
 │           │                                                  │
@@ -24,10 +24,10 @@ Fabric Shield is a timer-triggered Azure Function that scans the Fabric Admin AP
 │           │                                                  │
 │     ┌─────┴──────┬──────────────┐                            │
 │     ▼            ▼              ▼                            │
-│  ┌────────┐ ┌──────────┐ ┌────────────┐                     │
-│  │Log     │ │Power BI  │ │Teams/Email │                     │
-│  │Analyt. │ │Dashboard │ │Alerts      │                     │
-│  └───┬────┘ └──────────┘ └────────────┘                     │
+│  ┌────────┐ ┌──────────┐ ┌────────────┐                      │
+│  │Log     │ │Power BI  │ │Teams/Email │                      │
+│  │Analyt. │ │Dashboard │ │Alerts      │                      │
+│  └───┬────┘ └──────────┘ └────────────┘                      │
 │      ▼                                                       │
 │  ┌──────────┐                                                │
 │  │ Sentinel │                                                │
@@ -92,28 +92,28 @@ fabric-shield/
 
 ### Component Descriptions
 
-| Component | Purpose |
-|---|---|
-| `src/function_app.py` | Azure Function entry point — orchestrates the scan cycle on a timer |
-| `src/scanners/tenant_settings.py` | Reads Fabric tenant settings via Admin API and compares against policy |
+| Component                           | Purpose                                                                       |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| `src/function_app.py`               | Azure Function entry point — orchestrates the scan cycle on a timer           |
+| `src/scanners/tenant_settings.py`   | Reads Fabric tenant settings via Admin API and compares against policy        |
 | `src/scanners/workspace_scanner.py` | Scans all workspaces for guest users, missing labels, unapproved data sources |
-| `src/shared/auth.py` | Acquires tokens via managed identity for Fabric API calls |
-| `src/shared/log_ingestion.py` | Sends scan results to Log Analytics via the DCR-based Logs Ingestion API |
-| `src/shared/policy_loader.py` | Loads and validates the policy JSON against the schema |
-| `policy/fabric-policy.schema.json` | JSON Schema defining the structure of policy rule files |
-| `infra/main.bicep` | Bicep template — deploys all Azure resources in one shot |
-| `sentinel/` | Pre-built Sentinel analytics rules and compliance workbook |
+| `src/shared/auth.py`                | Acquires tokens via managed identity for Fabric API calls                     |
+| `src/shared/log_ingestion.py`       | Sends scan results to Log Analytics via the DCR-based Logs Ingestion API      |
+| `src/shared/policy_loader.py`       | Loads and validates the policy JSON against the schema                        |
+| `policy/fabric-policy.schema.json`  | JSON Schema defining the structure of policy rule files                       |
+| `infra/main.bicep`                  | Bicep template — deploys all Azure resources in one shot                      |
+| `sentinel/`                         | Pre-built Sentinel analytics rules and compliance workbook                    |
 
 ### Azure Resources Deployed
 
-| Resource | Purpose |
-|---|---|
-| Azure Function App (Python, Consumption) | Hosts the scanner |
-| Storage Account | Function runtime + policy JSON |
-| Application Insights | Function monitoring |
-| Log Analytics Workspace | Scan results destination |
-| Data Collection Endpoint + Rule | Logs Ingestion API |
-| Key Vault | Secrets storage (optional — prefer managed identity) |
+| Resource                                 | Purpose                                              |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Azure Function App (Python, Consumption) | Hosts the scanner                                    |
+| Storage Account                          | Function runtime + policy JSON                       |
+| Application Insights                     | Function monitoring                                  |
+| Log Analytics Workspace                  | Scan results destination                             |
+| Data Collection Endpoint + Rule          | Logs Ingestion API                                   |
+| Key Vault                                | Secrets storage (optional — prefer managed identity) |
 
 ---
 

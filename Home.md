@@ -8,15 +8,15 @@
 ┌──────────────────────────────────────────────────────────────┐
 │                       Fabric Shield                          │
 │                                                              │
-│  ┌──────────────────┐      ┌─────────────────────┐          │
+│  ┌───────────────────┐      ┌─────────────────────┐          │
 │  │  Azure Function   │─────►│  Fabric Admin APIs  │          │
 │  │  (Timer Trigger)  │      │  • Tenant Settings  │          │
 │  │  Runs daily 02:00 │      │  • Scanner API      │          │
 │  └────────┬──────────┘      │  • Workspaces API   │          │
 │           │                 └─────────────────────┘          │
 │           ▼                                                  │
-│  ┌──────────────────┐                                        │
-│  │  Policy Rules     │  ← JSON config (blob storage / repo) │
+│  ┌───────────────────┐                                       │
+│  │  Policy Rules     │  ← JSON config (blob storage / repo)  │
 │  │  (desired state)  │                                       │
 │  └────────┬──────────┘                                       │
 │           │                                                  │
@@ -24,10 +24,10 @@
 │           │                                                  │
 │     ┌─────┴──────┬──────────────┐                            │
 │     ▼            ▼              ▼                            │
-│  ┌────────┐ ┌──────────┐ ┌────────────┐                     │
-│  │Log     │ │Power BI  │ │Teams/Email │                     │
-│  │Analyt. │ │Dashboard │ │Alerts      │                     │
-│  └───┬────┘ └──────────┘ └────────────┘                     │
+│  ┌────────┐ ┌──────────┐ ┌────────────┐                      │
+│  │Log     │ │Power BI  │ │Teams/Email │                      │
+│  │Analyt. │ │Dashboard │ │Alerts      │                      │
+│  └───┬────┘ └──────────┘ └────────────┘                      │
 │      ▼                                                       │
 │  ┌──────────┐                                                │
 │  │ Sentinel │                                                │
@@ -38,10 +38,10 @@
 
 ## Table of Contents
 
-| Page | Description |
-|------|-------------|
-| [[Problem Statement]] | Why Fabric needs a policy engine — the governance gap |
-| [[Architecture]] | System design, core loop, and component breakdown |
+| Page                    | Description                                              |
+| ----------------------- | -------------------------------------------------------- |
+| [[Problem Statement]]   | Why Fabric needs a policy engine — the governance gap    |
+| [[Architecture]]        | System design, core loop, and component breakdown        |
 | [[Policy Rules Schema]] | How to write policy rules — schema, fields, and examples |
 
 ## Quick Start

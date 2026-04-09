@@ -12,11 +12,11 @@ Detects drift between your desired Fabric tenant configuration and the live stat
 
 ### Key Functions
 
-| Function | Purpose |
-|----------|---------|
-| `get_tenant_settings(headers)` | Calls `GET /v1/admin/tenantsettings` and returns the list of setting objects. |
-| `evaluate_tenant_settings(current_settings, policy_rules)` | Pure function — compares live settings against policy rules and returns compliance records. |
-| `check_tenant_settings(policy_path)` | Orchestrator — loads policy, authenticates, fetches settings, evaluates, and returns results. |
+| Function                                                   | Purpose                                                                                       |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `get_tenant_settings(headers)`                             | Calls `GET /v1/admin/tenantsettings` and returns the list of setting objects.                 |
+| `evaluate_tenant_settings(current_settings, policy_rules)` | Pure function — compares live settings against policy rules and returns compliance records.   |
+| `check_tenant_settings(policy_path)`                       | Orchestrator — loads policy, authenticates, fetches settings, evaluates, and returns results. |
 
 ### What It Checks
 
@@ -36,22 +36,22 @@ Scans every workspace in the tenant using the Fabric Scanner (getInfo) API, then
 
 ### Key Functions
 
-| Function | Purpose |
-|----------|---------|
-| `get_all_workspaces(headers)` | Paginated retrieval of all workspaces via `GET /v1/admin/workspaces`. |
-| `scan_workspace_details(headers, workspace_ids)` | Triggers `POST /v1/admin/workspaces/getInfo` (max 100 IDs), polls for completion, and returns enriched metadata. |
-| `evaluate_workspace(workspace, workspace_rules)` | Runs every registered rule checker against a single workspace and returns compliance records. |
-| `scan_all_workspaces(policy_path)` | Orchestrator — loads policy, authenticates, retrieves workspaces, scans in batches of 100, evaluates, and returns all results. |
+| Function                                         | Purpose                                                                                                                        |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `get_all_workspaces(headers)`                    | Paginated retrieval of all workspaces via `GET /v1/admin/workspaces`.                                                          |
+| `scan_workspace_details(headers, workspace_ids)` | Triggers `POST /v1/admin/workspaces/getInfo` (max 100 IDs), polls for completion, and returns enriched metadata.               |
+| `evaluate_workspace(workspace, workspace_rules)` | Runs every registered rule checker against a single workspace and returns compliance records.                                  |
+| `scan_all_workspaces(policy_path)`               | Orchestrator — loads policy, authenticates, retrieves workspaces, scans in batches of 100, evaluates, and returns all results. |
 
 ### Built-in Rule Checkers
 
-| Rule ID | What It Flags |
-|---------|---------------|
-| `NoExternalUsers` | Workspaces containing guest/external user principals. |
-| `SensitivityLabelRequired` | Datasets that have no sensitivity label assigned. |
-| `WorkspaceInDomain` | Workspaces not assigned to a Fabric domain. |
-| `CapacityAssignmentRequired` | Workspaces not assigned to a dedicated capacity. |
-| `NamingConventionRequired` | Workspace names that don't match the regex pattern defined in the policy rule's `check` expression. |
+| Rule ID                      | What It Flags                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------- |
+| `NoExternalUsers`            | Workspaces containing guest/external user principals.                                               |
+| `SensitivityLabelRequired`   | Datasets that have no sensitivity label assigned.                                                   |
+| `WorkspaceInDomain`          | Workspaces not assigned to a Fabric domain.                                                         |
+| `CapacityAssignmentRequired` | Workspaces not assigned to a dedicated capacity.                                                    |
+| `NamingConventionRequired`   | Workspace names that don't match the regex pattern defined in the policy rule's `check` expression. |
 
 Each workspace record includes: `TimeGenerated`, `RuleName`, `Severity`, `WorkspaceName`, `WorkspaceId`, `Status`, `Detail`.
 

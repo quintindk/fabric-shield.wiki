@@ -4,17 +4,17 @@ Microsoft Fabric is a SaaS platform. Its internal objects — workspaces, semant
 
 ## Azure Policy vs Fabric: The Governance Gap
 
-| Capability | Fabric Equivalent |
-|---|---|
-| Policy definitions (JSON) | ✗ Nothing |
-| Policy assignments (scope) | ✗ Nothing |
-| Compliance evaluation (periodic) | ✗ Nothing |
-| Deny effect (block deployment) | ✗ Nothing |
-| Audit effect (log non-compliance) | ✗ Nothing |
-| Remediation tasks (auto-fix) | ✗ Nothing |
-| Compliance dashboard | ✗ Nothing |
-| Exemptions | ✗ Nothing |
-| Initiative (bundle of policies) | ✗ Nothing |
+| Capability                        | Fabric Equivalent |
+| --------------------------------- | ----------------- |
+| Policy definitions (JSON)         | ✗ Nothing         |
+| Policy assignments (scope)        | ✗ Nothing         |
+| Compliance evaluation (periodic)  | ✗ Nothing         |
+| Deny effect (block deployment)    | ✗ Nothing         |
+| Audit effect (log non-compliance) | ✗ Nothing         |
+| Remediation tasks (auto-fix)      | ✗ Nothing         |
+| Compliance dashboard              | ✗ Nothing         |
+| Exemptions                        | ✗ Nothing         |
+| Initiative (bundle of policies)   | ✗ Nothing         |
 
 This is a **significant governance gap** for regulated industries (banking, insurance, government) that rely on Azure Policy for compliance.
 

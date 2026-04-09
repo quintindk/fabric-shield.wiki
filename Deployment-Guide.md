@@ -6,13 +6,13 @@ Deploy Fabric Shield with a single `azd up` command or the **Deploy to Azure** b
 
 ## Prerequisites
 
-| Requirement | Notes |
-|-------------|-------|
-| [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | v1.0+ |
-| [Azure CLI (`az`)](https://learn.microsoft.com/cli/azure/) | For manual steps |
-| Python 3.11+ | Function runtime |
-| Microsoft Fabric tenant | With Admin API access |
-| Azure subscription | Owner or Contributor role |
+| Requirement                                                                                     | Notes                     |
+| ----------------------------------------------------------------------------------------------- | ------------------------- |
+| [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/) | v1.0+                     |
+| [Azure CLI (`az`)](https://learn.microsoft.com/cli/azure/)                                      | For manual steps          |
+| Python 3.11+                                                                                    | Function runtime          |
+| Microsoft Fabric tenant                                                                         | With Admin API access     |
+| Azure subscription                                                                              | Owner or Contributor role |
 
 ---
 
@@ -42,14 +42,14 @@ Replace `<encoded-template-url>` with the URL-encoded path to the main Bicep/ARM
 
 ## Infrastructure Provisioned
 
-| Resource | Purpose |
-|----------|---------|
-| Azure Function App (Python, Consumption plan) | Hosts the timer-triggered scanner |
-| Storage Account | Function runtime storage + policy JSON |
-| Application Insights | Function execution monitoring |
-| Log Analytics Workspace | Stores scan results (`FabricPolicyCompliance_CL`) |
+| Resource                                                    | Purpose                                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Azure Function App (Python, Consumption plan)               | Hosts the timer-triggered scanner                                         |
+| Storage Account                                             | Function runtime storage + policy JSON                                    |
+| Application Insights                                        | Function execution monitoring                                             |
+| Log Analytics Workspace                                     | Stores scan results (`FabricPolicyCompliance_CL`)                         |
 | Data Collection Endpoint (DCE) + Data Collection Rule (DCR) | DCR-based Logs Ingestion API (replaces the deprecated Data Collector API) |
-| Key Vault | Stores secrets (optional — prefer managed identity) |
+| Key Vault                                                   | Stores secrets (optional — prefer managed identity)                       |
 
 All resources are defined in the `infra/` directory as Bicep templates.
 

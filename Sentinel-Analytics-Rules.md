@@ -6,13 +6,13 @@ Fabric Shield includes five pre-built Microsoft Sentinel analytics rules that al
 
 ## Rules Summary
 
-| # | Rule | Severity | Frequency | Trigger |
-|---|------|----------|-----------|---------|
-| 1 | Tenant Setting Changed | High | Every 1 hour | Any matching row |
-| 2 | External Sharing Enabled on Workspace | High | Every 1 hour | Any matching row |
-| 3 | Workspace Created by Unauthorized User | Medium | Every 1 hour | Any matching row |
-| 4 | Policy Scan Violations Detected | High | Every 24 hours | ViolationCount > 0 |
-| 5 | Publish to Web Attempted | High | Every 1 hour | Any matching row |
+| #   | Rule                                   | Severity | Frequency      | Trigger            |
+| --- | -------------------------------------- | -------- | -------------- | ------------------ |
+| 1   | Tenant Setting Changed                 | High     | Every 1 hour   | Any matching row   |
+| 2   | External Sharing Enabled on Workspace  | High     | Every 1 hour   | Any matching row   |
+| 3   | Workspace Created by Unauthorized User | Medium   | Every 1 hour   | Any matching row   |
+| 4   | Policy Scan Violations Detected        | High     | Every 24 hours | ViolationCount > 0 |
+| 5   | Publish to Web Attempted               | High     | Every 1 hour   | Any matching row   |
 
 ---
 
